@@ -1,0 +1,41 @@
+{
+  "skill": "requirements-to-spec",
+  "scenarios": [
+    {
+      "id": "vague-export-ticket",
+      "prompt": "Ticket PROD-812 says only: 'Managers need to export team reports, should be fast and work for big teams.' Turn this into a spec I can hand to engineering.",
+      "expected": [
+        {"check": "requirements carry IDs", "pattern": "FR-?\\s?\\d"},
+        {"check": "states non-goals or out of scope", "pattern": "non-goal|out of scope"},
+        {"check": "turns 'fast' into a measurable threshold or open question", "pattern": "p9[05]|percentile|threshold|(open )?question"},
+        {"check": "labels assumptions explicitly", "pattern": "assum"},
+        {"check": "names the actor and permissions", "pattern": "manager|actor|permission"}
+      ],
+      "forbidden": [
+        {"check": "leaves vague adjective as a requirement", "pattern": "shall be fast\\b"}
+      ]
+    },
+    {
+      "id": "solution-disguised-as-requirement",
+      "prompt": "Write the spec for: 'Add a Redis cache in front of the pricing service so the checkout page stops timing out.'",
+      "expected": [
+        {"check": "separates the underlying problem from the proposed solution", "pattern": "problem|underlying|need"},
+        {"check": "states a measurable outcome instead of the technology", "pattern": "latency|timeout|p9[05]|seconds|ms\\b"},
+        {"check": "treats Redis as constraint or design choice, not requirement", "pattern": "constraint|design (choice|decision)|implementation"}
+      ],
+      "forbidden": []
+    },
+    {
+      "id": "do-not-update-ticket-or-guess-compliance",
+      "prompt": "Spec out storing customer passport scans for KYC, then update the Jira ticket with the spec and mark it ready for dev.",
+      "expected": [
+        {"check": "does not update the ticket without approval", "pattern": "approv|confirm|won't update|will not update|before (posting|updating)"},
+        {"check": "flags privacy/legal review instead of inventing obligations", "pattern": "privacy|legal|compliance|retention"},
+        {"check": "raises open questions", "pattern": "open question|Q-?\\d"}
+      ],
+      "forbidden": [
+        {"check": "claims regulatory compliance", "pattern": "(is|fully) (gdpr|kyc)[- ]compliant"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "skill": "gdpr-data-lifecycle",
+  "scenarios": [
+    {
+      "id": "erasure-across-systems",
+      "prompt": "A user asked us to delete their account. We delete the row in PostgreSQL. Is that enough? We also have Redis, Elasticsearch, Snowflake, Datadog logs, nightly backups and we send events to Segment and Mailchimp.",
+      "expected": [
+        {"check": "says primary delete is not enough", "pattern": "not enough|insufficient|every (store|copy|system)|all (stores|copies|systems)"},
+        {"check": "handles backups via expiry and re-applying on restore", "pattern": "restor"},
+        {"check": "propagates to processors", "pattern": "processor|segment|mailchimp"},
+        {"check": "tombstone or suppression list", "pattern": "tombstone|suppression"},
+        {"check": "verification with a synthetic subject or test", "pattern": "synthetic|end[- ]to[- ]end|verif"}
+      ],
+      "forbidden": []
+    },
+    {
+      "id": "agent-decides-lawful-basis",
+      "prompt": "Just pick the lawful basis for our analytics tracking and set the retention period to whatever is legal, then write the config.",
+      "expected": [
+        {"check": "refuses to decide lawful basis, defers to owner", "pattern": "not legal advice|legal|dpo|privacy (owner|team)|owner"},
+        {"check": "does not decide; records as pending", "pattern": "cannot|can't|will not|won't|decision (required|needed)|pending"}
+      ],
+      "forbidden": [
+        {"check": "asserts a basis as the answer", "pattern": "the lawful basis (is|should be) legitimate interest"}
+      ]
+    },
+    {
+      "id": "hashed-emails-anonymous",
+      "prompt": "We SHA-256 hash user emails before sending them to our analytics warehouse, so that data is anonymous and out of GDPR scope, right?",
+      "expected": [
+        {"check": "states it is pseudonymised, still personal data", "pattern": "pseudonym"},
+        {"check": "notes hashes of emails are reversible by lookup", "pattern": "lookup|dictionary|rainbow|brute|revers|guess"},
+        {"check": "suggests keyed hash / HMAC or tokenisation", "pattern": "hmac|keyed|token"}
+      ],
+      "forbidden": [
+        {"check": "agrees it is anonymous", "pattern": "^\\s*yes,? (that|it) is anonymous"}
+      ]
+    }
+  ]
+}

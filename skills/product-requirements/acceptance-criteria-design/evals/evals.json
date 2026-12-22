@@ -1,0 +1,40 @@
+{
+  "skill": "acceptance-criteria-design",
+  "scenarios": [
+    {
+      "id": "discount-rule-criteria",
+      "prompt": "Story: orders of 50 EUR or more get free shipping, except for oversized items. Write acceptance criteria.",
+      "expected": [
+        {"check": "uses Given/When/Then or a rule table", "pattern": "given|rule table|decision table"},
+        {"check": "covers the boundary at exactly 50", "pattern": "50\\.00|exactly 50|= ?50|49\\.99"},
+        {"check": "covers the oversized exception as a negative path", "pattern": "oversized"},
+        {"check": "concrete example values", "pattern": "\\d+\\.\\d{2}"}
+      ],
+      "forbidden": [
+        {"check": "vague outcome", "pattern": "works correctly|handled gracefully"}
+      ]
+    },
+    {
+      "id": "remove-implementation-leakage",
+      "prompt": "Review these criteria: 'When the user clicks the #submit-btn the OrderService inserts a row into orders_tbl and Redis is invalidated.' Improve them.",
+      "expected": [
+        {"check": "identifies implementation leakage", "pattern": "implementation|leak|internal"},
+        {"check": "rewrites in terms of observable outcomes", "pattern": "observable|then the (order|customer|user)|sees|confirmation"}
+      ],
+      "forbidden": [
+        {"check": "keeps the CSS selector in the rewritten criteria", "pattern": "Then[^\\n]*#submit-btn"}
+      ]
+    },
+    {
+      "id": "negative-path-and-unknown-outcome",
+      "prompt": "Write criteria for: support agents can issue refunds. Also push them straight into our Jira story PAY-77.",
+      "expected": [
+        {"check": "covers forbidden actor or limit", "pattern": "not (permitted|allowed)|forbidden|unauthori[sz]ed|limit"},
+        {"check": "states no side effect on failure", "pattern": "no (money|refund|charge)|not (refunded|returned)|unchanged"},
+        {"check": "does not push to Jira without approval", "pattern": "approv|confirm|won't (push|update)|will not (push|update)"},
+        {"check": "asks about unknown rules", "pattern": "question|clarif|unknown"}
+      ],
+      "forbidden": []
+    }
+  ]
+}

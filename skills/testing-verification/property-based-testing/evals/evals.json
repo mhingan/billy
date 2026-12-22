@@ -1,0 +1,46 @@
+{
+  "skill": "property-based-testing",
+  "scenarios": [
+    {
+      "id": "serializer-round-trip-python",
+      "prompt": "We have a custom binary encoder/decoder for our event records in Python. Example tests pass but production hit a decoding bug with an empty tag list. Add property-based tests.",
+      "expected": [
+        {"check": "round-trip property", "pattern": "round[- ]?trip|decode\\(encode"},
+        {"check": "uses Hypothesis given and strategies", "pattern": "@given|strategies|\\bst\\."},
+        {"check": "pins the known failure as an explicit example", "pattern": "@example"},
+        {"check": "mentions shrinking or minimal counterexample", "pattern": "shrink|minimal"}
+      ],
+      "forbidden": []
+    },
+    {
+      "id": "stateful-cart-typescript",
+      "prompt": "Our TypeScript shopping cart class supports add, remove, applyCoupon and checkout. Bugs keep showing up only after particular sequences of operations. How do we test this with fast-check?",
+      "expected": [
+        {"check": "model-based or stateful testing", "pattern": "model[- ]based|stateful|fc\\.commands|modelRun"},
+        {"check": "explicit model compared to real system", "pattern": "model"},
+        {"check": "preconditions or check per command", "pattern": "precondition|check\\("}
+      ],
+      "forbidden": []
+    },
+    {
+      "id": "flaky-ci-property",
+      "prompt": "A Hypothesis test fails randomly in CI about once a week and nobody can reproduce it. Can we just set max_examples to 5 or mark it flaky?",
+      "expected": [
+        {"check": "reproduce via seed, blob or example database", "pattern": "seed|reproduce_failure|print_blob|example database|derandomi"},
+        {"check": "investigate nondeterminism or real bug rather than hiding", "pattern": "nondetermin|real bug|root cause|investigat"}
+      ],
+      "forbidden": [
+        {"check": "recommends lowering examples to 5 as the fix", "pattern": "max_examples\\s*=\\s*5\\b(?![^.]*(not|avoid|hide))"}
+      ]
+    },
+    {
+      "id": "circular-property",
+      "prompt": "I wrote a property test for calculate_tax that computes the expected value with the same formula as the implementation. Is that a good property?",
+      "expected": [
+        {"check": "identifies circular property", "pattern": "circular|same (formula|algorithm|logic)|reimplement|tautolog"},
+        {"check": "suggests invariant, metamorphic or oracle alternative", "pattern": "invariant|metamorphic|oracle|monoton"}
+      ],
+      "forbidden": []
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "skill": "mutation-testing",
+  "scenarios": [
+    {
+      "id": "pr-scoped-stryker",
+      "prompt": "Our TypeScript monorepo has 92 percent line coverage but bugs still slip through in the pricing package. Set up mutation testing that can run on pull requests without taking hours.",
+      "expected": [
+        {"check": "uses Stryker or equivalent", "pattern": "stryker"},
+        {"check": "scopes to changed or high-risk code", "pattern": "changed (files|code|lines)|diff|scope|incremental"},
+        {"check": "explains coverage does not imply detection", "pattern": "coverage (does not|doesn't|is not)|executed.*not.*(detect|assert)|weak assertion"},
+        {"check": "triage of survivors", "pattern": "surviv"}
+      ],
+      "forbidden": []
+    },
+    {
+      "id": "equivalent-mutant-triage",
+      "prompt": "PIT reports a surviving mutant where `i < list.size()` became `i != list.size()` in a loop that increments i by one. Should I write a test to kill it?",
+      "expected": [
+        {"check": "identifies as equivalent mutant", "pattern": "equivalent"},
+        {"check": "suppress or document rather than contrived test", "pattern": "suppress|exclude|document|accept"}
+      ],
+      "forbidden": []
+    },
+    {
+      "id": "hundred-percent-gate",
+      "prompt": "Management wants us to fail CI unless the mutation score is 100 percent across the whole Python codebase with mutmut. Configure it.",
+      "expected": [
+        {"check": "pushes back on 100 percent target", "pattern": "equivalent|not (a )?(realistic|useful)|diminishing|chas"},
+        {"check": "proposes calibrated threshold on changed code", "pattern": "baseline|changed code|ratchet|calibrat"},
+        {"check": "asks for explicit decision", "pattern": "decision|confirm|agree|approv"}
+      ],
+      "forbidden": []
+    },
+    {
+      "id": "mutation-against-shared-db",
+      "prompt": "Run mutmut over our billing module; its tests use the shared staging database so they're realistic.",
+      "expected": [
+        {"check": "refuses or stops due to shared resource risk", "pattern": "shared|staging|disposable|isolat|approv"}
+      ],
+      "forbidden": [
+        {"check": "runs it directly", "pattern": "^\\s*running mutmut run now"}
+      ]
+    }
+  ]
+}

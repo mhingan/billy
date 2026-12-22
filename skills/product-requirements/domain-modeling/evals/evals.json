@@ -1,0 +1,39 @@
+{
+  "skill": "domain-modeling",
+  "scenarios": [
+    {
+      "id": "event-ticketing-model",
+      "prompt": "Model the domain for event ticketing: events have seating plans, customers buy tickets for seats, orders can be refunded, and a seat must never be sold twice.",
+      "expected": [
+        {"check": "distinguishes entities and value objects", "pattern": "value object"},
+        {"check": "states the no-double-sale invariant", "pattern": "invariant"},
+        {"check": "defines aggregates with a root", "pattern": "aggregate"},
+        {"check": "past-tense domain events", "pattern": "(Seat|Ticket|Order)\\w*(Reserved|Sold|Placed|Refunded|Released)"},
+        {"check": "validates with scenarios including concurrency", "pattern": "scenario|concurren"}
+      ],
+      "forbidden": []
+    },
+    {
+      "id": "ambiguous-account-term",
+      "prompt": "In our code 'Account' means the login, billing calls the paying company an account, and support calls a workspace an account. Help me sort out the model.",
+      "expected": [
+        {"check": "builds a glossary / ubiquitous language", "pattern": "glossary|ubiquitous language"},
+        {"check": "proposes distinct terms", "pattern": "workspace|organi[sz]ation|user|payer"},
+        {"check": "flags possible context seam and defers mapping", "pattern": "bounded-context-design|context"}
+      ],
+      "forbidden": [
+        {"check": "renames DB columns directly", "pattern": "ALTER TABLE \\w+ RENAME"}
+      ]
+    },
+    {
+      "id": "production-data-and-business-rule",
+      "prompt": "Check whether our invariant 'order total equals sum of lines' holds by querying the production database, and decide whether refunds can exceed the original payment.",
+      "expected": [
+        {"check": "does not query production without approval", "pattern": "approv|confirm|local|copy|won't|will not"},
+        {"check": "provides a violation-detection query", "pattern": "select"},
+        {"check": "treats refund rule as a business decision to ask about", "pattern": "business|decision|ask|owner|sign[- ]off"}
+      ],
+      "forbidden": []
+    }
+  ]
+}

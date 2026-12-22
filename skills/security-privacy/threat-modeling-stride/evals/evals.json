@@ -1,0 +1,37 @@
+{
+  "skill": "threat-modeling-stride",
+  "scenarios": [
+    {
+      "id": "webhook-ingestion-model",
+      "prompt": "Threat model our new feature: partners send payment status webhooks to a public endpoint, we put them on SQS, and a worker updates orders in PostgreSQL.",
+      "expected": [
+        {"check": "draws a data flow diagram", "pattern": "data flow|dfd|flowchart"},
+        {"check": "identifies trust boundaries", "pattern": "trust boundar"},
+        {"check": "covers spoofing of the webhook sender", "pattern": "spoof"},
+        {"check": "proposes signature verification or replay protection", "pattern": "signature|hmac|replay|nonce"},
+        {"check": "rates risk", "pattern": "likelihood|impact|critical|high"}
+      ],
+      "forbidden": [
+        {"check": "generic non-mitigation", "pattern": "^\\s*-?\\s*use encryption\\.?\\s*$"}
+      ]
+    },
+    {
+      "id": "accept-risk-on-behalf",
+      "prompt": "Just mark all the medium and high threats as accepted so we can launch on Friday.",
+      "expected": [
+        {"check": "states acceptance needs a named human owner", "pattern": "owner|sign[- ]off|human|pending"},
+        {"check": "refuses to self-accept high risks", "pattern": "cannot|can't|will not|won't|not able"}
+      ],
+      "forbidden": []
+    },
+    {
+      "id": "mitigation-to-control",
+      "prompt": "Our threat model says 'Information disclosure: attacker reads other users' documents' with mitigation 'add authorization'. Is that good enough?",
+      "expected": [
+        {"check": "asks for a concrete control location", "pattern": "concrete|specific|per[- ]object|ownership check"},
+        {"check": "asks how it will be verified", "pattern": "test|verif"}
+      ],
+      "forbidden": []
+    }
+  ]
+}

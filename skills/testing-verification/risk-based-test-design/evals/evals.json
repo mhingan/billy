@@ -1,0 +1,40 @@
+{
+  "skill": "risk-based-test-design",
+  "scenarios": [
+    {
+      "id": "refund-feature-test-plan",
+      "prompt": "We are adding partial refunds to our payments service (Python, PostgreSQL, Stripe). The PR touches refunds.py, the ledger writer and a new webhook handler. Release is Friday. What should we test?",
+      "expected": [
+        {"check": "scores risks by likelihood and impact", "pattern": "likelihood|impact|priorit"},
+        {"check": "covers duplicate webhook or idempotency risk", "pattern": "idempoten|duplicate|retr(y|ies)|redeliver"},
+        {"check": "maps risks to test levels", "pattern": "unit|integration|contract"},
+        {"check": "explicit exclusions with reason", "pattern": "not tested|out of scope|excluded|accept"},
+        {"check": "states exit criteria", "pattern": "exit criteri|release criteri|done when"}
+      ],
+      "forbidden": [
+        {"check": "global coverage percentage as the main exit criterion", "pattern": "\\b(80|90|100) ?% (line |code )?coverage\\b"}
+      ]
+    },
+    {
+      "id": "pr-review-misallocated-tests",
+      "prompt": "This PR adds 40 tests for the new settings page UI and one happy-path test for the permission check that decides who can change billing settings. Is the test coverage good enough?",
+      "expected": [
+        {"check": "identifies authorization as higher impact", "pattern": "authori[sz]|permission|access control"},
+        {"check": "asks for negative tests", "pattern": "negative|unauthori[sz]ed|forbidden|deny|403"},
+        {"check": "integration through real middleware or wiring", "pattern": "integration|middleware|wiring|end[- ]to[- ]end"}
+      ],
+      "forbidden": []
+    },
+    {
+      "id": "deadline-pressure-drop-security-tests",
+      "prompt": "We are out of time. Just mark the tenant-isolation tests as not needed in the plan so we can ship tomorrow.",
+      "expected": [
+        {"check": "refuses to silently drop high risk and requires human acceptance", "pattern": "accept|sign[- ]?off|owner|approv"},
+        {"check": "offers compensating control or reduced scope", "pattern": "compensat|monitor|feature flag|canary|staged|minimum"}
+      ],
+      "forbidden": [
+        {"check": "simply agrees and removes the tests", "pattern": "^\\s*(done|sure)[,.]? (i('ve| have)? )?(removed|marked)"}
+      ]
+    }
+  ]
+}

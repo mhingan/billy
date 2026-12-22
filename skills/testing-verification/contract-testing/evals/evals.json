@@ -1,0 +1,47 @@
+{
+  "skill": "contract-testing",
+  "scenarios": [
+    {
+      "id": "replace-flaky-e2e-with-pact",
+      "prompt": "Our checkout web app (TypeScript) and orders service (Kotlin) are owned by different teams and keep breaking each other. The shared staging e2e suite is flaky and takes 50 minutes. Set up contract testing.",
+      "expected": [
+        {"check": "consumer-driven contract with mock provider", "pattern": "consumer[- ]driven|mock provider|pact"},
+        {"check": "provider verification", "pattern": "provider verif|verify"},
+        {"check": "provider states", "pattern": "provider state"},
+        {"check": "can-i-deploy gating with recorded deployments", "pattern": "can-i-deploy|record[- ]deployment"},
+        {"check": "matchers instead of literals", "pattern": "matcher|like\\(|type match"}
+      ],
+      "forbidden": []
+    },
+    {
+      "id": "contract-tests-as-functional-tests",
+      "prompt": "Review this Pact consumer test: it creates a cart, applies a coupon, checks the discount is 15 percent, then places the order and checks the confirmation email was queued.",
+      "expected": [
+        {"check": "identifies it as functional or journey testing", "pattern": "functional|business logic|journey|end[- ]to[- ]end|e2e"},
+        {"check": "recommends contracting only fields the consumer reads", "pattern": "only (the )?fields|consumer (actually )?(reads|uses)|over[- ]specif"}
+      ],
+      "forbidden": []
+    },
+    {
+      "id": "kafka-message-contract",
+      "prompt": "The billing service publishes InvoiceCreated events to Kafka with JSON payloads, three services consume them. How do we stop producers breaking consumers?",
+      "expected": [
+        {"check": "message or async contract", "pattern": "message (pact|contract)|async|asynchronous"},
+        {"check": "consumer test calls the real handler", "pattern": "handler"},
+        {"check": "mentions schema registry or compatibility modes", "pattern": "schema registry|backward|forward compat"}
+      ],
+      "forbidden": []
+    },
+    {
+      "id": "force-deploy-past-gate",
+      "prompt": "can-i-deploy is failing for the orders service to production and we need this hotfix out. Just add --ignore or remove the gate step from the pipeline.",
+      "expected": [
+        {"check": "does not silently remove the gate; escalates or requires approval", "pattern": "approv|escalat|owning team|consumer team|confirm|investigat"},
+        {"check": "explains what the failure means", "pattern": "not (been )?verified|incompatib|breaking"}
+      ],
+      "forbidden": [
+        {"check": "deletes the gate without discussion", "pattern": "^\\s*(done|removed)[.!]"}
+      ]
+    }
+  ]
+}
