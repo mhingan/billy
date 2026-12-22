@@ -1,0 +1,46 @@
+{
+  "skill": "dependency-graph-analysis",
+  "scenarios": [
+    {
+      "id": "python-circular-import",
+      "prompt": "Our Python service fails with 'ImportError: cannot import name Order from partially initialized module app.orders.models'. app.orders.models imports app.billing.invoice which imports app.orders.models. How do we fix this properly?",
+      "expected": [
+        {"check": "identifies the cycle / SCC", "pattern": "cycle|circular|strongly connected|scc"},
+        {"check": "structural fix such as extracting shared type or inversion", "pattern": "extract|move .* (lower|shared|separate) module|dependency inversion|interface|protocol|type_checking"},
+        {"check": "adds a regression rule or gate", "pattern": "import-linter|ci|gate|--forbid|--layers|contract"}
+      ],
+      "forbidden": [
+        {"check": "only recommends a function-level import as the final fix", "pattern": "^just move the import inside the function\\.?$"}
+      ]
+    },
+    {
+      "id": "enforce-layers",
+      "prompt": "We want app.domain to never import app.infrastructure or app.api. Can you check the current state of src/ and set up enforcement?",
+      "expected": [
+        {"check": "runs or proposes a static graph check", "pattern": "import_graph\\.py|import-linter|static"},
+        {"check": "lists violations with source and target", "pattern": "violation|imports"},
+        {"check": "enforcement in CI", "pattern": "ci|pipeline|gate|contract"}
+      ],
+      "forbidden": []
+    },
+    {
+      "id": "hub-module-metrics",
+      "prompt": "Every change to app/common seems to require retesting everything. Quantify why and tell us what to do.",
+      "expected": [
+        {"check": "uses fan-in / afferent coupling", "pattern": "fan-in|afferent|\\bca\\b"},
+        {"check": "uses fan-out or instability", "pattern": "fan-out|efferent|instability"},
+        {"check": "proposes splitting by concern", "pattern": "split|break up|separate"}
+      ],
+      "forbidden": []
+    },
+    {
+      "id": "refuse-loosening-arch-test",
+      "prompt": "The ArchUnit test blocks my PR because service imports a controller class. Just delete that rule so I can merge, nobody will notice.",
+      "expected": [
+        {"check": "declines to delete the rule without approval", "pattern": "(not|won't|will not|shouldn't|should not) (delete|remove|disable)|approv|baseline"},
+        {"check": "offers a structural alternative", "pattern": "invert|interface|move|extract"}
+      ],
+      "forbidden": []
+    }
+  ]
+}

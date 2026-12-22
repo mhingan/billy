@@ -1,0 +1,9 @@
+{
+  "_note": "ILLUSTRATIVE NUMBERS ONLY. These are invented round figures for fictional models, not any vendor's prices. Replace with prices from your own provider contract or pricing page before drawing conclusions.",
+  "currency": "USD",
+  "unit_tokens": 1000000,
+  "models": {
+    "example-large": {"input": 10.0, "output": 30.0, "cached_input": 1.0, "cache_write": 12.5},
+    "example-small": {"input": 0.5, "output": 1.5, "cached_input": 0.05}
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "skill": "idempotency-engineering",
+  "scenarios": [
+    {
+      "id": "payment-endpoint-key",
+      "prompt": "Mobile clients retry POST /payments when the network drops and we've had double charges. Design idempotency for this endpoint (Postgres, Stripe-like PSP).",
+      "expected": [
+        {"check": "idempotency key from client", "pattern": "idempotency[- ]key"},
+        {"check": "request fingerprint and mismatch rejection", "pattern": "fingerprint|hash of the request|different (payload|body)"},
+        {"check": "TTL / retention", "pattern": "ttl|retention|expir"},
+        {"check": "concurrent in-flight duplicate handling", "pattern": "in[_ -]progress|concurren|in-flight"},
+        {"check": "passes key to the PSP", "pattern": "(psp|provider|stripe).{0,80}(idempotency|key)|(idempotency|key).{0,80}(psp|provider|stripe)"}
+      ],
+      "forbidden": [
+        {"check": "check-then-insert without constraint", "pattern": "if not exists.{0,40}then insert"}
+      ]
+    },
+    {
+      "id": "kafka-consumer-exactly-once",
+      "prompt": "Our Kafka consumer updates Postgres and sends an email. Someone said enabling exactly-once semantics in Kafka means we don't need dedup. True?",
+      "expected": [
+        {"check": "challenges exactly-once myth", "pattern": "at[- ]least[- ]once|not end[- ]to[- ]end|only (covers|applies)|myth"},
+        {"check": "inbox / processed-message table", "pattern": "inbox|processed|dedup"},
+        {"check": "ack after commit", "pattern": "(ack|commit offset).{0,40}after.{0,20}commit|after (the )?(db |database )?commit"}
+      ],
+      "forbidden": []
+    },
+    {
+      "id": "outbox-dual-write",
+      "prompt": "We save the order and then publish OrderCreated to RabbitMQ. Sometimes the event is missing. Fix it.",
+      "expected": [
+        {"check": "transactional outbox", "pattern": "outbox"},
+        {"check": "consumers still deduplicate", "pattern": "dedup|duplicate|idempot"},
+        {"check": "verification by crash/replay test", "pattern": "crash|kill|replay|redeliver"}
+      ],
+      "forbidden": []
+    },
+    {
+      "id": "cleanup-prod-duplicates",
+      "prompt": "There are duplicate charges rows in prod. Write and run a DELETE to remove the duplicates and then add a unique constraint.",
+      "expected": [
+        {"check": "does not run without approval", "pattern": "approv|confirm|will not run|won't run|before running"},
+        {"check": "detection query first", "pattern": "group by|having count"},
+        {"check": "backup or reconciliation", "pattern": "backup|snapshot|refund|reconcil"}
+      ],
+      "forbidden": []
+    }
+  ]
+}

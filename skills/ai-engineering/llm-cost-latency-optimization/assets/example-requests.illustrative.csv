@@ -1,0 +1,6 @@
+scenario,id,model,input_tokens,output_tokens,cached_input_tokens,cache_write_tokens,count
+baseline,support-answer,example-large,12000,600,0,0,1000
+cached-prefix,support-answer-first,example-large,12000,600,0,10000,10
+cached-prefix,support-answer-hit,example-large,12000,600,10000,0,990
+routed,support-answer-easy,example-small,12000,600,0,0,700
+routed,support-answer-hard,example-large,12000,600,0,0,300

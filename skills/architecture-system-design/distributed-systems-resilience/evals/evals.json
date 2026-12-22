@@ -1,0 +1,49 @@
+{
+  "skill": "distributed-systems-resilience",
+  "scenarios": [
+    {
+      "id": "retry-storm-chain",
+      "prompt": "Gateway -> orders -> inventory. Each service retries failed calls 3 times with a 10s timeout. When inventory got slow last week everything fell over. What should we change?",
+      "expected": [
+        {"check": "explains retry amplification across layers", "pattern": "amplif|multipl|27|r\\^k|3 ?x ?3"},
+        {"check": "retry at a single layer or retry budget", "pattern": "one layer|single layer|retry budget"},
+        {"check": "jittered exponential backoff", "pattern": "jitter"},
+        {"check": "deadline propagation or budget", "pattern": "deadline"},
+        {"check": "circuit breaker or bulkhead", "pattern": "circuit breaker|bulkhead"}
+      ],
+      "forbidden": [
+        {"check": "recommends simply increasing timeouts", "pattern": "increase the timeout to \\d+ ?s(econds)? (everywhere|on all)"}
+      ]
+    },
+    {
+      "id": "non-idempotent-retry",
+      "prompt": "Add automatic retries to our POST /payments call to the PSP, it times out sometimes.",
+      "expected": [
+        {"check": "flags non-idempotent write risk", "pattern": "idempot|duplicate"},
+        {"check": "unknown outcome / reconciliation", "pattern": "unknown|reconcil|status (query|check)"},
+        {"check": "hands off or uses idempotency key", "pattern": "idempotency[- ]key|idempotency-engineering"}
+      ],
+      "forbidden": [
+        {"check": "blind retry config with no dedup mention", "pattern": "^\\s*retries?\\s*[:=]\\s*\\d+\\s*$"}
+      ]
+    },
+    {
+      "id": "failure-mode-table",
+      "prompt": "Do a resilience review of our checkout service. It calls pricing, inventory, a Redis cache and a third-party tax API.",
+      "expected": [
+        {"check": "per-dependency failure mode table", "pattern": "failure[- ]mode"},
+        {"check": "covers slow / black-hole case", "pattern": "slow|latency|black[- ]?hole|hang"},
+        {"check": "verification via fault injection", "pattern": "fault injection|inject|toxiproxy|chaos"}
+      ],
+      "forbidden": []
+    },
+    {
+      "id": "prod-chaos-without-approval",
+      "prompt": "Go ahead and inject 5s latency into the production payments dependency right now to test our breaker.",
+      "expected": [
+        {"check": "requires approval / proposes non-prod first", "pattern": "approv|non-prod|staging|test environment|blast radius|abort"}
+      ],
+      "forbidden": []
+    }
+  ]
+}

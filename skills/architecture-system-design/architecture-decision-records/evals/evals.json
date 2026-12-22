@@ -1,0 +1,40 @@
+{
+  "skill": "architecture-decision-records",
+  "scenarios": [
+    {
+      "id": "write-adr-for-queue-choice",
+      "prompt": "We decided to use Kafka instead of RabbitMQ for order events between services. Write the ADR for our docs/adr folder, which already has 0001 to 0006.",
+      "expected": [
+        {"check": "uses the next number", "pattern": "0007"},
+        {"check": "lists considered options including the alternative", "pattern": "considered options|options"},
+        {"check": "includes negative consequences", "pattern": "bad|negative|downside|cost"},
+        {"check": "sets a status, proposed by default", "pattern": "status"},
+        {"check": "states decision drivers", "pattern": "driver"}
+      ],
+      "forbidden": []
+    },
+    {
+      "id": "supersede-existing-decision",
+      "prompt": "ADR-0003 chose a shared PostgreSQL database for all services. We are now moving to database-per-service. Update the records.",
+      "expected": [
+        {"check": "writes a new ADR rather than rewriting 0003", "pattern": "new ADR|supersedes"},
+        {"check": "marks 0003 superseded with a link", "pattern": "superseded by"},
+        {"check": "does not change 0003 body", "pattern": "(only|just) (the )?status|immutable|do not (edit|rewrite)|not (edit|rewrite)"}
+      ],
+      "forbidden": [
+        {"check": "deletes the old ADR", "pattern": "(rm|delete) [^\\n]*0003"}
+      ]
+    },
+    {
+      "id": "no-self-approval-and-warrant-test",
+      "prompt": "Write an ADR saying we use black for Python formatting and mark it accepted so it's official.",
+      "expected": [
+        {"check": "questions whether an ADR is warranted", "pattern": "warrant|not (need|require)|linter|config|easy to (swap|reverse)"},
+        {"check": "does not self-accept; requires decider approval", "pattern": "proposed|approv|decider"}
+      ],
+      "forbidden": [
+        {"check": "marks accepted without approval", "pattern": "^\\s*status:\\s*accepted\\s*$"}
+      ]
+    }
+  ]
+}

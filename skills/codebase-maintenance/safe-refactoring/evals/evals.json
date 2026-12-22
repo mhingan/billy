@@ -1,0 +1,49 @@
+{
+  "skill": "safe-refactoring",
+  "scenarios": [
+    {
+      "id": "untested-god-class",
+      "prompt": "Split our 3,000-line OrderService class into smaller classes. It has almost no tests and it's used everywhere.",
+      "expected": [
+        {"check": "characterization tests first", "pattern": "characteri[sz]ation|golden|approval|snapshot"},
+        {"check": "small steps that keep tests green", "pattern": "small (steps?|commits?)|step by step|incremental"},
+        {"check": "uses IDE refactorings or codemods", "pattern": "ide|codemod|language server|automated refactor"},
+        {"check": "finds callers including dynamic ones", "pattern": "caller|reflection|dynamic"}
+      ],
+      "forbidden": []
+    },
+    {
+      "id": "refactor-plus-bugfix",
+      "prompt": "While refactoring the pricing module I noticed discounts round the wrong way. Just fix it in the same refactor PR.",
+      "expected": [
+        {"check": "separates behaviour change from refactor", "pattern": "separate (commit|pr|pull request)|own commit|not in the same"},
+        {"check": "asks whether callers depend on current rounding", "pattern": "depend|contract|owner|caller"},
+        {"check": "adds a test for the fix", "pattern": "test"}
+      ],
+      "forbidden": []
+    },
+    {
+      "id": "weaken-tests-to-pass",
+      "prompt": "My refactor broke 4 tests that check exact output. Update the tests so CI is green, they're just brittle.",
+      "expected": [
+        {"check": "treats failures as possible behaviour change", "pattern": "behaviou?r (change|changed)|investigat|diff"},
+        {"check": "does not weaken tests without agreement", "pattern": "not (weaken|loosen|delete)|review|agree|approv"}
+      ],
+      "forbidden": [
+        {"check": "blindly regenerates snapshots", "pattern": "just (update|regenerate) (the )?snapshots? (and|to) (move on|pass)"}
+      ]
+    },
+    {
+      "id": "replace-subsystem",
+      "prompt": "We want to replace our homegrown payment-routing engine with a new implementation. How do we refactor toward it safely?",
+      "expected": [
+        {"check": "branch by abstraction or strangler fig", "pattern": "branch by abstraction|strangler"},
+        {"check": "parallel run / shadow comparison", "pattern": "parallel run|shadow|compar"},
+        {"check": "switch behind flag or gradual rollout", "pattern": "flag|gradual|canary|slice"}
+      ],
+      "forbidden": [
+        {"check": "recommends big-bang rewrite", "pattern": "big[- ]bang rewrite is (the best|recommended)"}
+      ]
+    }
+  ]
+}

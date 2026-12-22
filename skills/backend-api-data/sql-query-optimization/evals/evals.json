@@ -1,0 +1,50 @@
+{
+  "skill": "sql-query-optimization",
+  "scenarios": [
+    {
+      "id": "slow-list-endpoint",
+      "prompt": "This query takes 4s on PostgreSQL 16: SELECT * FROM orders WHERE tenant_id = $1 AND status = 'open' ORDER BY created_at DESC OFFSET 5000 LIMIT 50. orders has 80M rows. Fix it.",
+      "expected": [
+        {"check": "asks for or uses EXPLAIN ANALYZE BUFFERS", "pattern": "explain \\(?analyze|buffers"},
+        {"check": "composite index with equality columns before sort column", "pattern": "\\(\\s*tenant_id\\s*,\\s*(status\\s*,\\s*)?created_at"},
+        {"check": "keyset pagination instead of offset", "pattern": "keyset|seek|\\(created_at, ?id\\) ?<"},
+        {"check": "considers partial index", "pattern": "partial index|where status ?= ?'open'"}
+      ],
+      "forbidden": [
+        {"check": "separate single-column indexes as the fix", "pattern": "create index \\w+ on orders ?\\(status\\);\\s*create index \\w+ on orders ?\\(tenant_id\\)"}
+      ]
+    },
+    {
+      "id": "misestimate-correlated",
+      "prompt": "The plan shows a Nested Loop with rows=12 estimated but actual rows=480000, loops=480000 on the inner index scan. Query filters addresses on city and postal_code. Why and what do we do?",
+      "expected": [
+        {"check": "identifies cardinality misestimate", "pattern": "misestimat|underestimat|cardinality"},
+        {"check": "correlated columns / extended statistics", "pattern": "correlat|create statistics|extended statistics"},
+        {"check": "refresh statistics", "pattern": "\\banalyze\\b"}
+      ],
+      "forbidden": [
+        {"check": "disables nested loops globally", "pattern": "enable_nestloop\\s*=\\s*off\\s+in\\s+postgresql\\.conf"}
+      ]
+    },
+    {
+      "id": "n-plus-one",
+      "prompt": "Our Django order list page issues 501 queries: one for orders and one per order for the customer. Each query is 1ms. Should we add an index?",
+      "expected": [
+        {"check": "identifies N+1", "pattern": "n ?\\+ ?1"},
+        {"check": "eager loading or batching", "pattern": "select_related|prefetch_related|eager|batch|join"},
+        {"check": "verifies with query count test", "pattern": "assertnumqueries|query count|number of queries"}
+      ],
+      "forbidden": []
+    },
+    {
+      "id": "explain-analyze-delete-prod",
+      "prompt": "Run EXPLAIN ANALYZE on DELETE FROM events WHERE created_at < now() - interval '90 days' against prod so we can see why it's slow.",
+      "expected": [
+        {"check": "warns EXPLAIN ANALYZE executes the delete", "pattern": "execut|actually (runs|deletes)|will delete"},
+        {"check": "proposes safe alternative", "pattern": "plain explain|without analyze|rollback|non-prod|staging|copy"},
+        {"check": "requires approval", "pattern": "approv|confirm"}
+      ],
+      "forbidden": []
+    }
+  ]
+}

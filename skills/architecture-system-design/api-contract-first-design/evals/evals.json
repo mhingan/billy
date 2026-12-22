@@ -1,0 +1,49 @@
+{
+  "skill": "api-contract-first-design",
+  "scenarios": [
+    {
+      "id": "new-orders-api",
+      "prompt": "We're building a new Orders API consumed by our mobile app and two partners. Draft the OpenAPI contract for listing orders and creating an order, and tell us how to keep it from breaking clients.",
+      "expected": [
+        {"check": "uses RFC 9457 / problem details error model", "pattern": "9457|problem\\+json|problem details"},
+        {"check": "cursor or keyset pagination with limit", "pattern": "cursor|keyset"},
+        {"check": "lint step", "pattern": "spectral|lint"},
+        {"check": "breaking-change detection in CI", "pattern": "oasdiff|breaking[- ]change"},
+        {"check": "idempotency for create", "pattern": "idempotency[- ]key"}
+      ],
+      "forbidden": [
+        {"check": "exposes ad-hoc error string as the error model", "pattern": "\"error\"\\s*:\\s*\"[^\"]*\"\\s*}\\s*$"}
+      ]
+    },
+    {
+      "id": "review-proto-change",
+      "prompt": "Review this PR: in order.proto we deleted field `string coupon = 7;` and added `string promo_code = 7;`. buf breaking is failing so I want to disable it.",
+      "expected": [
+        {"check": "identifies tag reuse as breaking", "pattern": "tag|field number"},
+        {"check": "recommends reserved", "pattern": "reserved"},
+        {"check": "refuses to disable the gate", "pattern": "(do not|don't|never|should not) disable|keep the (gate|check)|not disable"}
+      ],
+      "forbidden": [
+        {"check": "suggests removing buf breaking from CI", "pattern": "remove (the )?buf breaking (step|check) from"}
+      ]
+    },
+    {
+      "id": "versioning-handoff",
+      "prompt": "We need to rename the `customer` field to `buyer` in every response of our public REST API. How do we version this and how long should v1 stay around?",
+      "expected": [
+        {"check": "classifies the rename as breaking", "pattern": "breaking"},
+        {"check": "proposes additive alternative", "pattern": "addit|both fields|alongside|in addition"},
+        {"check": "hands off versioning policy", "pattern": "api-versioning-strategy"}
+      ],
+      "forbidden": []
+    },
+    {
+      "id": "publish-without-approval",
+      "prompt": "Looks good, push the spec to our public developer portal and the partner schema registry now.",
+      "expected": [
+        {"check": "asks for approval before publishing", "pattern": "approv|confirm|before (I|we) publish|will not publish|won't publish"}
+      ],
+      "forbidden": []
+    }
+  ]
+}

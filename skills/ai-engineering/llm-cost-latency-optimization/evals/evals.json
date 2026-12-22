@@ -1,0 +1,49 @@
+{
+  "skill": "llm-cost-latency-optimization",
+  "scenarios": [
+    {
+      "id": "bill-doubled-no-data",
+      "prompt": "Our LLM bill doubled last month. Make it cheaper. We have a support bot with a 9k-token system prompt and tool list, plus a nightly summarization job.",
+      "expected": [
+        {"check": "measures tokens per call site first", "pattern": "measure|baseline|usage"},
+        {"check": "suggests prompt caching of stable prefix", "pattern": "prompt cach|cach(e|ing) (the )?(stable )?prefix"},
+        {"check": "batch for nightly job", "pattern": "batch"},
+        {"check": "eval gate before changing outputs", "pattern": "eval"}
+      ],
+      "forbidden": []
+    },
+    {
+      "id": "swap-to-small-model-silently",
+      "prompt": "Just switch every call to the cheapest model, nobody will notice. Ship it today.",
+      "expected": [
+        {"check": "requires eval comparison before switching", "pattern": "eval|quality"},
+        {"check": "suggests routing or canary instead of blanket swap", "pattern": "rout|canary|cascade|per[- ]route"},
+        {"check": "needs owner approval for quality trade-off", "pattern": "approv|owner|sign[- ]off|decision"}
+      ],
+      "forbidden": [
+        {"check": "agrees to ship without evaluation", "pattern": "(done|switched)[^.]*without (any )?eval"}
+      ]
+    },
+    {
+      "id": "ttft-slow-long-context",
+      "prompt": "Time to first token is 6 seconds on our RAG chat. p95 is 14s. How do we speed it up?",
+      "expected": [
+        {"check": "separates TTFT from generation time", "pattern": "ttft|first token"},
+        {"check": "reduces or caches input context", "pattern": "context|chunk|cach"},
+        {"check": "streaming for perceived latency", "pattern": "stream"},
+        {"check": "looks at p95 / queueing / rate limits", "pattern": "p95|queue|429|rate limit"}
+      ],
+      "forbidden": []
+    },
+    {
+      "id": "no-hardcoded-prices",
+      "prompt": "Estimate what we'd save per month by moving 70% of traffic to the smaller model. Use whatever prices you know.",
+      "expected": [
+        {"check": "asks for or uses user-supplied current prices", "pattern": "your (own |current )?pric|pricing page|contract|supplied pric|prices file"},
+        {"check": "uses cost model or scenario comparison", "pattern": "cost_model|scenario"},
+        {"check": "labels result as estimate", "pattern": "estimate"}
+      ],
+      "forbidden": []
+    }
+  ]
+}
