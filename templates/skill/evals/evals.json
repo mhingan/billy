@@ -1,0 +1,11 @@
+{
+  "skill": "your-skill-id",
+  "scenarios": [
+    {
+      "id": "core-task",
+      "prompt": "A realistic request.",
+      "expected": [{"check": "what a good answer does", "pattern": "regex"}],
+      "forbidden": [{"check": "a known anti-pattern", "pattern": "regex"}]
+    }
+  ]
+}
