@@ -14,8 +14,10 @@ from __future__ import annotations
 import argparse
 import ast
 import json
+import pkgutil
 import re
 import sys
+import sysconfig
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -67,9 +69,15 @@ def check_links(skill_dir: Path, md_file: Path, text: str, errors: list) -> None
 
 
 def stdlib_names() -> set:
-    return set(getattr(sys, "stdlib_module_names", ())) or {
-        "argparse", "ast", "collections", "csv", "dataclasses", "datetime", "hashlib", "itertools",
-        "json", "math", "os", "pathlib", "re", "statistics", "string", "sys", "textwrap", "typing"}
+    names = set(getattr(sys, "stdlib_module_names", ()))
+    if names:
+        return names
+    stdlib = Path(sysconfig.get_path("stdlib"))
+    names.update(sys.builtin_module_names)
+    for path in (stdlib, stdlib / "lib-dynload"):
+        if path.is_dir():
+            names.update(module.name for module in pkgutil.iter_modules([str(path)]))
+    return names
 
 
 def check_script(path: Path, errors: list, rel: str) -> None:
