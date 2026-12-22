@@ -1,0 +1,63 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        python: ["3.9", "3.12"]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b # v5.3.0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Unit and installer tests
+        run: python -m unittest discover -s tests -t . -v
+      - name: Validate skills
+        run: python scripts/validate_skills.py
+      - name: Security audit (static, never executes skill code)
+        run: python scripts/security_audit.py
+      - name: Internal links
+        run: python scripts/check_links.py
+      - name: Generated catalogue is up to date
+        run: |
+          python scripts/build_catalog.py --check
+          python scripts/validate_skills.py --report --quiet
+          python scripts/estimate_context.py --write
+          git diff --exit-code -- catalog/
+      - name: Audit our own workflows
+        run: python skills/devops-release/ci-pipeline-optimization/scripts/gha_audit.py .github/workflows
+
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b # v5.3.0
+        with:
+          python-version: "3.12"
+      - name: Ruff
+        run: |
+          python -m pip install --disable-pip-version-check ruff==0.6.9
+          ruff check installer scripts tests skills billy
+      - name: Frontmatter parser agrees with PyYAML
+        run: |
+          python -m pip install --disable-pip-version-check pyyaml==6.0.2
+          python -m unittest tests.unit.test_frontmatter -v

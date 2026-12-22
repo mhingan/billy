@@ -1,0 +1,32 @@
+name: Skill proposal
+description: Propose a new Skill or claim a planned one
+labels: [skill-proposal]
+body:
+  - type: input
+    id: id
+    attributes:
+      label: Skill id
+      description: lowercase-hyphen capability name (check `python3 billy list --planned`)
+    validations:
+      required: true
+  - type: input
+    id: category
+    attributes:
+      label: Category
+  - type: textarea
+    id: problem
+    attributes:
+      label: Engineering problem it solves
+      description: What do agents get wrong today without it?
+    validations:
+      required: true
+  - type: textarea
+    id: boundaries
+    attributes:
+      label: Boundaries with existing Skills
+  - type: checkboxes
+    id: commit
+    attributes:
+      label: Authoring
+      options:
+        - label: I intend to write this Skill myself
