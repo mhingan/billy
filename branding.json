@@ -1,0 +1,8 @@
+{
+  "name": "BILLY",
+  "slug": "billy",
+  "tagline": "Build intelligently. Lower your bill.",
+  "repository": "mhingan/billy",
+  "logo": "assets/billy-logo.png",
+  "license": "MIT"
+}

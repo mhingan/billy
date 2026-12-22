@@ -1,0 +1,435 @@
+{
+  "_comment": "Source of truth for skills that do not exist yet. Implemented skills are read from their SKILL.md frontmatter; an id must not appear in both.",
+  "skills": [
+    {
+      "id": "problem-framing",
+      "category": "product-requirements",
+      "status": "planned"
+    },
+    {
+      "id": "requirements-elicitation",
+      "category": "product-requirements",
+      "status": "planned"
+    },
+    {
+      "id": "feature-decomposition",
+      "category": "product-requirements",
+      "status": "planned"
+    },
+    {
+      "id": "non-functional-requirements",
+      "category": "product-requirements",
+      "status": "planned"
+    },
+    {
+      "id": "system-context-mapping",
+      "category": "architecture-system-design",
+      "status": "planned"
+    },
+    {
+      "id": "modular-monolith-design",
+      "category": "architecture-system-design",
+      "status": "planned"
+    },
+    {
+      "id": "microservices-boundary-design",
+      "category": "architecture-system-design",
+      "status": "planned"
+    },
+    {
+      "id": "bounded-context-design",
+      "category": "architecture-system-design",
+      "status": "planned"
+    },
+    {
+      "id": "event-driven-architecture",
+      "category": "architecture-system-design",
+      "status": "planned"
+    },
+    {
+      "id": "backward-compatibility",
+      "category": "architecture-system-design",
+      "status": "planned"
+    },
+    {
+      "id": "architecture-fitness-functions",
+      "category": "architecture-system-design",
+      "status": "planned"
+    },
+    {
+      "id": "design-system-governance",
+      "category": "frontend-experience",
+      "status": "planned"
+    },
+    {
+      "id": "component-boundary-design",
+      "category": "frontend-experience",
+      "status": "planned"
+    },
+    {
+      "id": "frontend-state-machine-design",
+      "category": "frontend-experience",
+      "status": "planned"
+    },
+    {
+      "id": "responsive-layout-engineering",
+      "category": "frontend-experience",
+      "status": "planned"
+    },
+    {
+      "id": "accessibility-wcag-audit",
+      "category": "frontend-experience",
+      "status": "planned"
+    },
+    {
+      "id": "frontend-performance-profiling",
+      "category": "frontend-experience",
+      "status": "planned"
+    },
+    {
+      "id": "frontend-data-fetching-strategy",
+      "category": "frontend-experience",
+      "status": "planned"
+    },
+    {
+      "id": "form-validation-architecture",
+      "category": "frontend-experience",
+      "status": "planned"
+    },
+    {
+      "id": "visual-regression-analysis",
+      "category": "frontend-experience",
+      "status": "planned"
+    },
+    {
+      "id": "api-versioning-strategy",
+      "category": "backend-api-data",
+      "status": "planned"
+    },
+    {
+      "id": "authentication-flow-design",
+      "category": "backend-api-data",
+      "status": "planned"
+    },
+    {
+      "id": "authorization-policy-design",
+      "category": "backend-api-data",
+      "status": "planned"
+    },
+    {
+      "id": "transaction-integrity",
+      "category": "backend-api-data",
+      "status": "planned"
+    },
+    {
+      "id": "distributed-job-processing",
+      "category": "backend-api-data",
+      "status": "planned"
+    },
+    {
+      "id": "webhook-reliability",
+      "category": "backend-api-data",
+      "status": "planned"
+    },
+    {
+      "id": "file-storage-lifecycle",
+      "category": "backend-api-data",
+      "status": "planned"
+    },
+    {
+      "id": "caching-strategy-design",
+      "category": "backend-api-data",
+      "status": "planned"
+    },
+    {
+      "id": "web-application-security",
+      "category": "security-privacy",
+      "status": "planned"
+    },
+    {
+      "id": "cryptography-implementation-review",
+      "category": "security-privacy",
+      "status": "planned"
+    },
+    {
+      "id": "dependency-supply-chain-security",
+      "category": "security-privacy",
+      "status": "planned"
+    },
+    {
+      "id": "security-regression-testing",
+      "category": "security-privacy",
+      "status": "planned"
+    },
+    {
+      "id": "state-transition-testing",
+      "category": "testing-verification",
+      "status": "planned"
+    },
+    {
+      "id": "critical-user-journey-testing",
+      "category": "testing-verification",
+      "status": "planned"
+    },
+    {
+      "id": "test-data-engineering",
+      "category": "testing-verification",
+      "status": "planned"
+    },
+    {
+      "id": "load-stress-capacity-testing",
+      "category": "testing-verification",
+      "status": "planned"
+    },
+    {
+      "id": "chaos-and-fault-injection",
+      "category": "testing-verification",
+      "status": "planned"
+    },
+    {
+      "id": "accessibility-testing",
+      "category": "testing-verification",
+      "status": "planned"
+    },
+    {
+      "id": "test-suite-optimization",
+      "category": "testing-verification",
+      "status": "planned"
+    },
+    {
+      "id": "agent-configuration-evals",
+      "category": "testing-verification",
+      "status": "planned"
+    },
+    {
+      "id": "reproducible-build-engineering",
+      "category": "devops-release",
+      "status": "planned"
+    },
+    {
+      "id": "container-image-hardening",
+      "category": "devops-release",
+      "status": "planned"
+    },
+    {
+      "id": "infrastructure-as-code-review",
+      "category": "devops-release",
+      "status": "planned"
+    },
+    {
+      "id": "environment-parity",
+      "category": "devops-release",
+      "status": "planned"
+    },
+    {
+      "id": "release-strategy-design",
+      "category": "devops-release",
+      "status": "planned"
+    },
+    {
+      "id": "feature-flag-lifecycle",
+      "category": "devops-release",
+      "status": "planned"
+    },
+    {
+      "id": "rollback-and-recovery-planning",
+      "category": "devops-release",
+      "status": "planned"
+    },
+    {
+      "id": "database-deployment-safety",
+      "category": "devops-release",
+      "status": "planned"
+    },
+    {
+      "id": "cloud-cost-optimization",
+      "category": "devops-release",
+      "status": "planned"
+    },
+    {
+      "id": "slo-sli-error-budget-design",
+      "category": "sre-observability",
+      "status": "planned"
+    },
+    {
+      "id": "production-incident-triage",
+      "category": "sre-observability",
+      "status": "planned"
+    },
+    {
+      "id": "root-cause-analysis",
+      "category": "sre-observability",
+      "status": "planned"
+    },
+    {
+      "id": "postmortem-engineering",
+      "category": "sre-observability",
+      "status": "planned"
+    },
+    {
+      "id": "capacity-planning",
+      "category": "sre-observability",
+      "status": "planned"
+    },
+    {
+      "id": "backup-disaster-recovery",
+      "category": "sre-observability",
+      "status": "planned"
+    },
+    {
+      "id": "alert-noise-reduction",
+      "category": "sre-observability",
+      "status": "planned"
+    },
+    {
+      "id": "llm-integration-architecture",
+      "category": "ai-engineering",
+      "status": "planned"
+    },
+    {
+      "id": "llm-model-routing",
+      "category": "ai-engineering",
+      "status": "planned"
+    },
+    {
+      "id": "prompt-engineering-systems",
+      "category": "ai-engineering",
+      "status": "planned"
+    },
+    {
+      "id": "structured-llm-output-validation",
+      "category": "ai-engineering",
+      "status": "planned"
+    },
+    {
+      "id": "rag-retrieval-engineering",
+      "category": "ai-engineering",
+      "status": "planned"
+    },
+    {
+      "id": "rag-quality-evaluation",
+      "category": "ai-engineering",
+      "status": "planned"
+    },
+    {
+      "id": "vector-database-optimization",
+      "category": "ai-engineering",
+      "status": "planned"
+    },
+    {
+      "id": "agent-tool-permission-design",
+      "category": "ai-engineering",
+      "status": "planned"
+    },
+    {
+      "id": "llm-observability",
+      "category": "ai-engineering",
+      "status": "planned"
+    },
+    {
+      "id": "llm-safety-evaluation",
+      "category": "ai-engineering",
+      "status": "planned"
+    },
+    {
+      "id": "technical-debt-prioritization",
+      "category": "codebase-maintenance",
+      "status": "planned"
+    },
+    {
+      "id": "dependency-upgrade-strategy",
+      "category": "codebase-maintenance",
+      "status": "planned"
+    },
+    {
+      "id": "deprecated-api-migration",
+      "category": "codebase-maintenance",
+      "status": "planned"
+    },
+    {
+      "id": "monorepo-boundary-management",
+      "category": "codebase-maintenance",
+      "status": "planned"
+    },
+    {
+      "id": "documentation-as-code",
+      "category": "codebase-maintenance",
+      "status": "planned"
+    },
+    {
+      "id": "performance-regression-analysis",
+      "category": "codebase-maintenance",
+      "status": "planned"
+    },
+    {
+      "id": "python-packaging-and-typing",
+      "category": "technology-specializations",
+      "status": "planned"
+    },
+    {
+      "id": "fastapi-dependency-and-lifespan",
+      "category": "technology-specializations",
+      "status": "planned"
+    },
+    {
+      "id": "django-orm-and-migrations",
+      "category": "technology-specializations",
+      "status": "planned"
+    },
+    {
+      "id": "typescript-strict-typing",
+      "category": "technology-specializations",
+      "status": "planned"
+    },
+    {
+      "id": "react-rendering-and-effects",
+      "category": "technology-specializations",
+      "status": "planned"
+    },
+    {
+      "id": "flutter-state-and-rendering",
+      "category": "technology-specializations",
+      "status": "planned"
+    },
+    {
+      "id": "postgresql-locking-and-indexing",
+      "category": "technology-specializations",
+      "status": "planned"
+    },
+    {
+      "id": "redis-data-structure-patterns",
+      "category": "technology-specializations",
+      "status": "planned"
+    },
+    {
+      "id": "docker-build-optimization",
+      "category": "technology-specializations",
+      "status": "planned"
+    },
+    {
+      "id": "kubernetes-workload-configuration",
+      "category": "technology-specializations",
+      "status": "planned"
+    },
+    {
+      "id": "cloudflare-workers-patterns",
+      "category": "technology-specializations",
+      "status": "planned"
+    },
+    {
+      "id": "aws-iam-least-privilege",
+      "category": "technology-specializations",
+      "status": "planned"
+    },
+    {
+      "id": "github-actions-security-hardening",
+      "category": "technology-specializations",
+      "status": "planned"
+    },
+    {
+      "id": "opentelemetry-collector-pipelines",
+      "category": "technology-specializations",
+      "status": "planned"
+    }
+  ]
+}

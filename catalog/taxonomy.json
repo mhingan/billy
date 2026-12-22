@@ -1,0 +1,16 @@
+{
+  "categories": [
+    {"id": "product-requirements", "name": "Product Engineering & Requirements"},
+    {"id": "architecture-system-design", "name": "Software Architecture & System Design"},
+    {"id": "frontend-experience", "name": "Frontend Engineering & Experience Architecture"},
+    {"id": "backend-api-data", "name": "Backend, API & Data Engineering"},
+    {"id": "security-privacy", "name": "Application Security & Privacy Engineering"},
+    {"id": "testing-verification", "name": "Advanced Testing & Verification"},
+    {"id": "devops-release", "name": "DevOps, Cloud & Release Engineering"},
+    {"id": "sre-observability", "name": "SRE & Production Operations"},
+    {"id": "ai-engineering", "name": "AI Engineering & LLM Applications"},
+    {"id": "codebase-maintenance", "name": "Codebase Evolution & Engineering Maintenance"},
+    {"id": "technology-specializations", "name": "Technology Specializations"}
+  ],
+  "statuses": ["planned", "in-progress", "experimental", "stable", "deprecated"]
+}
