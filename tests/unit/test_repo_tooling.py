@@ -1,7 +1,9 @@
 import importlib.util
 import json
+import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -46,6 +48,18 @@ class SecurityAuditTest(unittest.TestCase):
 
 
 class ValidatorTest(unittest.TestCase):
+    def test_python39_stdlib_fallback(self):
+        source = '"""Example Skill script."""\nimport fnmatch\nimport io\nimport requests\n'
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "script.py"
+            path.write_text(source)
+            errors = []
+            with patch.object(validate.sys, "stdlib_module_names", ()):
+                validate.check_script(path, errors, "scripts/script.py")
+        self.assertEqual(errors, [
+            "scripts/script.py: non-stdlib import 'requests' (declare and document it or remove it)"
+        ])
+
     def test_repository_skills_are_valid(self):
         results, cat_errors = validate.run()
         self.assertEqual(cat_errors, [])
